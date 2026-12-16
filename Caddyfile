@@ -1,5 +1,10 @@
-# Internal HTTP backend. The independently managed gateway owns public HTTPS.
-:80 {
+{
+    admin off
+    auto_https off
+    persist_config off
+}
+
+:8080 {
     root * /srv
     encode zstd gzip
     header {
@@ -7,13 +12,15 @@
         Referrer-Policy strict-origin-when-cross-origin
         X-Frame-Options DENY
     }
-    file_server
-    @version path /version.json
-    header @version Cache-Control "no-store"
-}
-
-# Container health endpoint; not published on the host.
-:8081 {
-    root * /srv
+    import /tmp/robots.caddy
+    handle /healthz {
+        header Cache-Control "no-store"
+        respond "ok\n" 200
+    }
+    handle /version.json {
+        root * /tmp
+        header Cache-Control "no-store"
+        file_server
+    }
     file_server
 }
