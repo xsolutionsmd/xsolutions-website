@@ -4,3 +4,6 @@
 !Caddyfile.local
 !xsolutions-site/
 !xsolutions-site/**
+docs/
+*.md
+**/*.md
