@@ -9,6 +9,8 @@ COPY Caddyfile /etc/caddy/Caddyfile
 COPY Caddyfile.local /etc/caddy/Caddyfile.local
 COPY --chmod=0755 entrypoint.sh /usr/local/bin/entrypoint.sh
 COPY xsolutions-site/ /srv/
+# Strip upstream CAP_NET_BIND_SERVICE file capability so non-root exec works under no-new-privileges.
+RUN cp /usr/bin/caddy /tmp/caddy && mv /tmp/caddy /usr/bin/caddy
 USER 10001:10001
 EXPOSE 8080
 HEALTHCHECK --interval=5s --timeout=3s --start-period=10s --retries=12 \
