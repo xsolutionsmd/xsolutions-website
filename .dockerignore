@@ -1,6 +1,7 @@
 **
 !Dockerfile
 !Caddyfile
+!entrypoint.sh
 !Caddyfile.local
 !xsolutions-site/
 !xsolutions-site/**
