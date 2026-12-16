@@ -1,15 +1,25 @@
-:80 {
+{
+    admin off
+    auto_https off
+    persist_config off
+}
+
+:8080 {
     root * /srv
     encode zstd gzip
     header {
+        Cache-Control "no-store"
         X-Content-Type-Options nosniff
         Referrer-Policy strict-origin-when-cross-origin
         X-Frame-Options DENY
-        Cache-Control "no-store"
     }
-    file_server
-}
-:8081 {
-    root * /srv
+    import /tmp/robots.caddy
+    handle /healthz {
+        respond "ok\n" 200
+    }
+    handle /version.json {
+        root * /tmp
+        file_server
+    }
     file_server
 }
